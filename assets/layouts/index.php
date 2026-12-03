@@ -1,22 +1,39 @@
 <?php include('header.php'); ?>
 <body>
-    <div class="container-fluid main-container d-flex align-items-center justify-content-center" style="min-height: 100vh; background-color: #0d0d0d;">
-        <div class="content-wrapper text-center p-5" style="background-color: white; border-radius: 15px; box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1); max-width: 400px;">
-            <h1 class="title text-primary mb-3">Consulta de Signo</h1>
-            <p class="subtitle text-muted mb-4">Vamos ver o que seu signo tem a revelar!</p>
+    <main class="container-fluid main-container d-flex align-items-center justify-content-center">
+        <div class="content-wrapper text-center" style="max-width: 460px;">
 
-            <form id="signo-form" method="POST" action="show_zodiac_sign.php">
-                <div class="mb-3">
-                    <label for="data_nascimento" class="form-label text-secondary">Data de Nascimento</label>
-                    <input type="date" class="form-control" id="data_nascimento" name="data_nascimento" required>
+            <div class="brand-mark" aria-hidden="true">✦</div>
+
+            <p class="eyebrow">Astrologia</p>
+            <h1 class="title">Consulta de Signo</h1>
+            <p class="subtitle">Informe a sua data de nascimento e descubra o que o seu signo tem a revelar.</p>
+
+            <form id="signo-form" method="POST" action="show_zodiac_sign.php" class="mt-4 text-start">
+                <div class="mb-4">
+                    <label for="data_nascimento" class="form-label">Data de nascimento</label>
+                    <input
+                        type="date"
+                        class="form-control"
+                        id="data_nascimento"
+                        name="data_nascimento"
+                        max="<?= date('Y-m-d') ?>"
+                        required
+                    >
                 </div>
-                <button type="submit" class="btn btn-primary mt-4 w-100">Enviar</button>
+                <button type="submit" class="btn btn-primary w-100">Consultar meu signo</button>
             </form>
 
-            <footer class="footer mt-5">
-                <p class="text-muted">Desenvolvido por: Vitória Risério</p>
+            <div class="zodiac-band" aria-hidden="true">
+                <span>♈</span><span>♉</span><span>♊</span><span>♋</span><span>♌</span><span>♍</span>
+                <span>♎</span><span>♏</span><span>♐</span><span>♑</span><span>♒</span><span>♓</span>
+            </div>
+
+            <footer class="footer">
+                <p>Desenvolvido por Vitória Risério</p>
             </footer>
+
         </div>
-    </div>
+    </main>
 </body>
 </html>
